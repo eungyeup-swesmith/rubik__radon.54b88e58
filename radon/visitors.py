@@ -269,18 +269,13 @@ class ComplexityVisitor(CodeVisitor):
         '''When visiting functions a new visitor is created to recursively
         analyze the function's body.
         '''
-        # The complexity of a function is computed taking into account
-        # the following factors: number of decorators, the complexity
-        # the function's body and the number of closures (which count
-        # double).
         closures = []
         body_complexity = 1
         for child in node.body:
             visitor = ComplexityVisitor(off=False, no_assert=self.no_assert)
             visitor.visit(child)
             closures.extend(visitor.functions)
-            # Add general complexity but not closures' complexity, see #68
-            body_complexity += visitor.complexity
+            body_complexity = visitor.complexity
 
         func = Function(
             node.name,
