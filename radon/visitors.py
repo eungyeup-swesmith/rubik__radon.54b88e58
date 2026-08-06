@@ -65,7 +65,7 @@ class Function(BaseFunc):
                 {class name}.{method name}
         Otherwise it is just the function name.
         '''
-        if self.classname is None:
+        if self.classname is None or self.is_method:
             return self.name
         return '{0}.{1}'.format(self.classname, self.name)
 
