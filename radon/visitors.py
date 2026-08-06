@@ -74,7 +74,7 @@ class Function(BaseFunc):
         return '{0} {1}:{2}->{3} {4} - {5}'.format(
             self.letter,
             self.lineno,
-            self.col_offset,
+            self.col_offset + 1,
             self.endline,
             self.fullname,
             self.complexity,
