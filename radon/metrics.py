@@ -103,10 +103,9 @@ def mi_compute(halstead_volume, complexity, sloc, comments):
     '''
     if any(metric <= 0 for metric in (halstead_volume, sloc)):
         return 100.0
-    sloc_scale = math.log(sloc)
+    sloc_scale = math.log(halstead_volume)
     volume_scale = math.log(halstead_volume)
     comments_scale = math.sqrt(2.46 * math.radians(comments))
-    # Non-normalized MI
     nn_mi = (
         171
         - 5.2 * volume_scale
