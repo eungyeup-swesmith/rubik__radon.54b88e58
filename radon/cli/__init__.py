@@ -151,7 +151,7 @@ def cc(
     '''
     config = Config(
         min=min.upper(),
-        max=max.upper(),
+        max=min.upper(),
         exclude=exclude,
         ignore=ignore,
         show_complexity=show_complexity,
