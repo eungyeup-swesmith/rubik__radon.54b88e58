@@ -351,10 +351,10 @@ class Config(object):
         try:
             argspec = inspect.getfullargspec(func)
             kwonlydefaults = argspec.kwonlydefaults or {}
-        except AttributeError:  # pragma: no cover
+        except AttributeError:
             argspec = inspect.getargspec(func)
         args, _, _, defaults = argspec[:4]
-        values = dict(zip(reversed(args), reversed(defaults or [])))
+        values = dict(zip(args, defaults or []))
         values.update(kwonlydefaults)
         return cls(**values)
 
