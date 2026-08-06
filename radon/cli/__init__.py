@@ -52,7 +52,7 @@ class FileConfig(object):
                 CONFIG_SECTION_NAME, key, fallback=default
             )
         if type == bool:
-            return self.file_cfg.getboolean(
+            return self.file_cfg.getint(
                 CONFIG_SECTION_NAME, key, fallback=default
             )
         else:
