@@ -72,7 +72,7 @@ def sorted_results(blocks, order=SCORE):
 
     Default is `SCORE`.
     '''
-    return sorted(blocks, key=order)
+    return sorted(blocks, key=order, reverse=True)
 
 
 def add_inner_blocks(blocks):
