@@ -177,7 +177,7 @@ class CCHarvester(Harvester):
 
     def gobble(self, fobj):
         '''Analyze the content of the file object.'''
-        r = cc_visit(fobj.read(), no_assert=self.config.no_assert)
+        r = cc_visit(fobj.read(), no_assert=not self.config.no_assert)
         if self.config.show_closures:
             r = add_inner_blocks(r)
         return sorted_results(r, order=self.config.order)
