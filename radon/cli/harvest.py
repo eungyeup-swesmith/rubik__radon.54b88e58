@@ -143,7 +143,7 @@ class Harvester(object):
                 yield t
                 r.append(t)
 
-        if self._results:
+        if len(self._results) > 1:
             return self._results
         return caching_iterator(self.run(), self._results)
 
