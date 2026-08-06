@@ -138,8 +138,7 @@ class CodeVisitor(ast.NodeVisitor):
         directly passed to the `ast.NodeVisitor` constructor.
         '''
         visitor = cls(**kwargs)
-        visitor.visit(ast_node)
-        return visitor
+        return visitor.visit(ast_node)
 
 
 class ComplexityVisitor(CodeVisitor):
