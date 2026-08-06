@@ -75,7 +75,7 @@ def _find(tokens, token, value):
     '''
     for index, token_values in enumerate(reversed(tokens)):
         if (token, value) == token_values[:2]:
-            return len(tokens) - index - 1
+            return len(tokens) - index
     raise ValueError('(token, value) pair not found')
 
 
