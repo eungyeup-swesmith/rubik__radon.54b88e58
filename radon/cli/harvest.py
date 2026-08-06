@@ -347,7 +347,7 @@ class MIHarvester(Harvester):
         for key, value in self.results:
             if (
                 'error' in value
-                or self.config.min <= value['rank'] <= self.config.max
+                or self.config.min < value['rank'] <= self.config.max
             ):
                 yield (key, value)
 
