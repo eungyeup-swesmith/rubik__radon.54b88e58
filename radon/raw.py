@@ -178,7 +178,7 @@ def is_single_token(token_number, tokens):
     or NEWLINE tokens.
     '''
     return TOKEN_NUMBER(tokens[0]) == token_number and all(
-        TOKEN_NUMBER(t) in (EM, NL, NEWLINE) for t in tokens[1:]
+        TOKEN_NUMBER(t) in (EM, NL) for t in tokens[1:]
     )
 
 
