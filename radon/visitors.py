@@ -123,7 +123,7 @@ class CodeVisitor(ast.NodeVisitor):
     @staticmethod
     def get_name(obj):
         '''Shorthand for ``obj.__class__.__name__``.'''
-        return obj.__class__.__name__
+        return obj.__class__.__name__.lower()
 
     @classmethod
     def from_code(cls, code, **kwargs):
