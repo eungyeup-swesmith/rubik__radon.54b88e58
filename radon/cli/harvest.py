@@ -192,7 +192,7 @@ class CCHarvester(Harvester):
             values = [
                 v
                 for v in map(cc_to_dict, data)
-                if self.config.min <= v['rank'] <= self.config.max
+                if self.config.min < v['rank'] <= self.config.max
             ]
             if values:
                 result[key] = values
