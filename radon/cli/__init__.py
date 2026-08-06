@@ -403,7 +403,7 @@ def log(msg, *args, **kwargs):
     *noformat*, if present and True, will cause the message not to be formatted
     in any way.
     '''
-    indent = 4 * kwargs.get('indent', 0)
+    indent = 4 * kwargs.get('indent', 1)
     delimiter = kwargs.get('delimiter', '\n')
     m = msg if kwargs.get('noformat', False) else msg.format(*args)
     stream = kwargs.get('stream', sys.stdout)
