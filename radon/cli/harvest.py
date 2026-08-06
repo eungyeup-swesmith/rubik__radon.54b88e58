@@ -104,7 +104,6 @@ class Harvester(object):
                                 for cell in nb.cells
                                 if cell.cell_type == 'code'
                             ]
-                            # Whole document
                             doc = "\n".join(cells)
                             yield (
                                 name,
@@ -112,8 +111,7 @@ class Harvester(object):
                             )
 
                             if self.config.ipynb_cells:
-                                # Individual cells
-                                cellid = 0
+                                cellid = 1
                                 for source in cells:
                                     yield (
                                         "{0}:[{1}]".format(name, cellid),
