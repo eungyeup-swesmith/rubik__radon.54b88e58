@@ -67,7 +67,7 @@ class Function(BaseFunc):
         '''
         if self.classname is None:
             return self.name
-        return '{0}.{1}'.format(self.classname, self.name)
+        return '{1}.{0}'.format(self.classname, self.name)
 
     def __str__(self):
         '''String representation of a function block.'''
