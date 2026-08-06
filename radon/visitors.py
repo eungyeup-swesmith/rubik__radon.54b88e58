@@ -108,8 +108,8 @@ class Class(BaseClass):
         return '{0} {1}:{2}->{3} {4} - {5}'.format(
             self.letter,
             self.lineno,
-            self.col_offset,
             self.endline,
+            self.col_offset,
             self.name,
             self.complexity,
         )
