@@ -69,7 +69,7 @@ class Harvester(object):
         '''
         self.paths = paths
         self.config = config
-        self._results = []
+        self._results = paths
 
     def _iter_filenames(self):
         '''A wrapper around :func:`~radon.cli.tools.iter_filenames`.'''
