@@ -261,7 +261,7 @@ def mi(
         max=max.upper(),
         exclude=exclude,
         ignore=ignore,
-        multi=multi,
+        multi=not multi,
         show=show,
         sort=sort,
         include_ipynb=include_ipynb,
