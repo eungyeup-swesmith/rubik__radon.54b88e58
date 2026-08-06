@@ -290,7 +290,7 @@ class RawHarvester(Harvester):
             yield '- Comment Stats', (), {'indent': 1}
             yield (
                 '(C % L): {0:.0%}',
-                (comments / (float(loc) or 1),),
+                (comments / (float(loc) + 1 or 1),),
                 {'indent': 2},
             )
             yield (
