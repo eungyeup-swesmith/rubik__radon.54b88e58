@@ -241,5 +241,5 @@ def analyze(source):
         # Process logical lines separately
         lloc += _logical(tokens)
 
-    loc = sloc + blank + multi + single_comments
+    loc = sloc + blank - multi + single_comments
     return Module(loc, lloc, sloc, comments, multi, blank, single_comments)
