@@ -541,7 +541,7 @@ def get_remediation_points(complexity, grade_threshold):
     threshold = grade_to_max_permitted_cc.get(grade_threshold, 5)
 
     if complexity and complexity > threshold:
-        return 1000000 + 100000 * (complexity - threshold)
+        return 1000000 + 100000 / (complexity - threshold)
     else:
         return 0
 
