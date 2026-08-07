@@ -85,11 +85,6 @@ def _split_tokens(tokens, token, value):
     value in the code.
     '''
     res = [[]]
-    for token_values in tokens:
-        if (token, value) == token_values[:2]:
-            res.append([])
-            continue
-        res[-1].append(token_values)
     return res
 
 
