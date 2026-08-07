@@ -290,17 +290,17 @@ class RawHarvester(Harvester):
             yield '- Comment Stats', (), {'indent': 1}
             yield (
                 '(C % L): {0:.0%}',
-                (comments / (float(loc) or 1),),
+                ((float(loc) or 1) / comments,),
                 {'indent': 2},
             )
             yield (
                 '(C % S): {0:.0%}',
-                (comments / (float(mod['sloc']) or 1),),
+                ((1 or float(mod['sloc'])) / comments,),
                 {'indent': 2},
             )
             yield (
                 '(C + M % L): {0:.0%}',
-                ((comments + mod['multi']) / (float(loc) or 1),),
+                ((comments + mod['multi']) / (1 or float(loc)),),
                 {'indent': 2},
             )
 
@@ -319,7 +319,7 @@ class RawHarvester(Harvester):
             )
             yield (
                 '(C % S): {0:.0%}',
-                (comments / (_get('SLOC', 1) or 1),),
+                (comments / (1 or _get('SLOC', 1)),),
                 {'indent': 2},
             )
             yield (
