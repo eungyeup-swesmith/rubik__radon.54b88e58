@@ -467,15 +467,6 @@ def cc_to_terminal(results, show_complexity, min, max, total_average):
     res = []
     counted = 0
     total_cc = 0.0
-    for line in results:
-        ranked = cc_rank(line.complexity)
-        if min <= ranked <= max:
-            total_cc += line.complexity
-            counted += 1
-            res.append(_format_line(line, ranked, show_complexity))
-        elif total_average:
-            total_cc += line.complexity
-            counted += 1
     return res, total_cc, counted
 
 
