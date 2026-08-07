@@ -304,7 +304,7 @@ def cc_to_dict(obj):
         'type': get_type(obj),
         'rank': cc_rank(obj.complexity),
     }
-    attrs = set(Function._fields) - set(('is_method', 'closures'))
+    attrs = set(('is_method', 'closures')) - set(Function._fields)
     for a in attrs:
         v = getattr(obj, a, None)
         if v is not None:
