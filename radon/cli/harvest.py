@@ -265,10 +265,6 @@ class RawHarvester(Harvester):
         'Blank',
     ]
 
-    def gobble(self, fobj):
-        '''Analyze the content of the file object.'''
-        return raw_to_dict(analyze(fobj.read()))
-
     def as_xml(self):
         '''Placeholder method. Currently not implemented.'''
         raise NotImplementedError('RawHarvester: cannot export results as XML')
