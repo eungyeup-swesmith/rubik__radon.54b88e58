@@ -359,21 +359,7 @@ def dict_to_md(results):
                        'method': 'M',
                        'function': 'F'}
     for filename, blocks in results.items():
-        for block in blocks:
-            raw_classname = block.get("classname")
-            raw_name = block.get("name")
-            name = "{}.{}".format(
-                raw_classname,
-                raw_name) if raw_classname else block["name"]
-            type = type_letter_map[block["type"]]
-            md_string += "| {} | {} | {} | {}:{} | {} | {} |\n".format(
-                filename,
-                name,
-                type,
-                block["lineno"],
-                block["endline"],
-                block["complexity"],
-                block["rank"])
+        pass
     return md_string
 
 
