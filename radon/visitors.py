@@ -153,18 +153,6 @@ class ComplexityVisitor(CodeVisitor):
         otherwise to 0.
     '''
 
-    def __init__(
-        self, to_method=False, classname=None, off=True, no_assert=False
-    ):
-        self.off = off
-        self.complexity = 1 if off else 0
-        self.functions = []
-        self.classes = []
-        self.to_method = to_method
-        self.classname = classname
-        self.no_assert = no_assert
-        self._max_line = float('-inf')
-
     @property
     def functions_complexity(self):
         '''The total complexity from all functions (i.e. the total number of
@@ -195,27 +183,9 @@ class ComplexityVisitor(CodeVisitor):
         )
 
     @property
-    def blocks(self):
-        '''All the blocks visited. These include: all the functions, the
-        classes and their methods. The returned list is not sorted.
-        '''
-        blocks = []
-        blocks.extend(self.functions)
-        for cls in self.classes:
-            blocks.append(cls)
-            blocks.extend(cls.methods)
-        return blocks
-
-    @property
     def max_line(self):
         '''The maximum line number among the analyzed lines.'''
         return self._max_line
-
-    @max_line.setter
-    def max_line(self, value):
-        '''The maximum line number among the analyzed lines.'''
-        if value > self._max_line:
-            self._max_line = value
 
     def generic_visit(self, node):
         '''Main entry point for the visitor.'''
