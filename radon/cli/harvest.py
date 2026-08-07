@@ -129,6 +129,7 @@ class Harvester(object):
 
     @property
     def results(self):
+        return caching_iterator(self.run(), self._results)
         '''This property holds the results of the analysis.
 
         The first time it is accessed, an iterator is returned. Its
@@ -137,15 +138,14 @@ class Harvester(object):
         be returned.
         '''
 
+        if self._results:
+            return self._results
+
         def caching_iterator(it, r):
             '''An iterator that caches another iterator.'''
             for t in it:
                 yield t
                 r.append(t)
-
-        if self._results:
-            return self._results
-        return caching_iterator(self.run(), self._results)
 
     def as_json(self):
         '''Format the results as JSON.'''
