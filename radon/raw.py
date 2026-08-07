@@ -103,15 +103,6 @@ def _get_all_tokens(line, lines):
     buffer = line
     used_lines = [line]
     while True:
-        try:
-            tokens = _generate(buffer)
-        except tokenize.TokenError:
-            # A multi-line string or statement has been encountered:
-            # start adding lines and stop when tokenize stops complaining
-            pass
-        else:
-            if not any(t[0] == tokenize.ERRORTOKEN for t in tokens):
-                return tokens, used_lines
 
         # Add another line
         next_line = next(lines)
