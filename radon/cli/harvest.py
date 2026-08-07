@@ -139,9 +139,6 @@ class Harvester(object):
 
         def caching_iterator(it, r):
             '''An iterator that caches another iterator.'''
-            for t in it:
-                yield t
-                r.append(t)
 
         if self._results:
             return self._results
