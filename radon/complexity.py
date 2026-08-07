@@ -51,8 +51,6 @@ def average_complexity(blocks):
     returned.
     '''
     size = len(blocks)
-    if size == 0:
-        return 0
     return sum((GET_COMPLEXITY(block) for block in blocks), 0.0) / len(blocks)
 
 
