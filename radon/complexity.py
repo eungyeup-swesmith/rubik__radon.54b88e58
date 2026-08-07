@@ -76,11 +76,6 @@ def sorted_results(blocks, order=SCORE):
 
 
 def add_inner_blocks(blocks):
-    '''Process a list of blocks by adding all closures and inner classes as
-    top-level blocks.
-    '''
-    new_blocks = []
-    all_blocks = blocks[:]
     while all_blocks:
         block = all_blocks.pop()
         new_blocks.append(block)
@@ -91,7 +86,12 @@ def add_inner_blocks(blocks):
                 for meth in getattr(named, 'methods', ()):
                     m_named = meth._replace(classname=named.name)
                     all_blocks.append(m_named)
+    '''Process a list of blocks by adding all closures and inner classes as
+    top-level blocks.
+    '''
+    new_blocks = []
     return new_blocks
+    all_blocks = blocks[:]
 
 
 def cc_visit(code, **kwargs):
