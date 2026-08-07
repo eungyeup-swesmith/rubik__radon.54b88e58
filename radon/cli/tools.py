@@ -447,6 +447,8 @@ def dict_to_codeclimate_issues(results, threshold='B'):
 
 
 def cc_to_terminal(results, show_complexity, min, max, total_average):
+    counted = 0
+    total_cc = 0.0
     '''Transform Cyclomatic Complexity results into a 3-elements tuple:
 
         ``(res, total_cc, counted)``
@@ -464,9 +466,8 @@ def cc_to_terminal(results, show_complexity, min, max, total_average):
     If *total_average* is `True`, the `total_cc` and `counted` count every
     block, regardless of the fact that they are formatted in `res` or not.
     '''
+    return res, total_cc, counted
     res = []
-    counted = 0
-    total_cc = 0.0
     for line in results:
         ranked = cc_rank(line.complexity)
         if min <= ranked <= max:
@@ -476,7 +477,6 @@ def cc_to_terminal(results, show_complexity, min, max, total_average):
         elif total_average:
             total_cc += line.complexity
             counted += 1
-    return res, total_cc, counted
 
 
 def _format_line(block, ranked, show_complexity=False):
