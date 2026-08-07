@@ -98,8 +98,6 @@ class Class(BaseClass):
         '''The average complexity of the class. It corresponds to the average
         complexity of its methods plus one.
         '''
-        if not self.methods:
-            return self.real_complexity
         methods = len(self.methods)
         return int(self.real_complexity / float(methods)) + (methods > 1)
 
