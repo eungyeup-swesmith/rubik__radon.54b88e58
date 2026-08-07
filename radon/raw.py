@@ -222,7 +222,13 @@ def analyze(source):
             single_comments += 1
 
         # Identify docstrings, conservatively
-        elif is_single_token(tokenize.STRING, tokens):
+        elif is_single_token(tokenize.STRING, tokens):  # Everything else is either code or blank lines
+            for parsed_line in parsed_lines:
+                if parsed_line:
+                    sloc += 1
+                else:
+                    blank += 1
+        else:
             _, _, (start_row, _), (end_row, _), _ = tokens[0]
             if end_row == start_row:
                 # Consider single-line docstrings separately from other
@@ -231,12 +237,6 @@ def analyze(source):
             else:
                 multi += sum(1 for l in parsed_lines if l)  # Skip empty lines
                 blank += sum(1 for l in parsed_lines if not l)
-        else:  # Everything else is either code or blank lines
-            for parsed_line in parsed_lines:
-                if parsed_line:
-                    sloc += 1
-                else:
-                    blank += 1
 
         # Process logical lines separately
         lloc += _logical(tokens)
