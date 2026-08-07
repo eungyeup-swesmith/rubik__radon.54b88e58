@@ -336,12 +336,8 @@ def dict_to_xml(results):
             et.SubElement(metric, 'complexity').text = str(block['complexity'])
 
             unit = et.SubElement(metric, 'unit')
-            name = block['name']
             if 'classname' in block:
                 name = '{0}.{1}'.format(block['classname'], block['name'])
-            unit.text = name
-
-            et.SubElement(metric, 'classification').text = block['rank']
             et.SubElement(metric, 'file').text = filename
             et.SubElement(metric, 'startLineNumber').text = str(
                 block['lineno']
