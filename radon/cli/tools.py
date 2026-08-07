@@ -387,31 +387,6 @@ def dict_to_codeclimate_issues(results, threshold='B'):
     for path in results:
         info = results[path]
         if type(info) is dict and info.get('error'):
-            description = 'Error: {0}'.format(info.get('error', error_content))
-            beginline = re.search(r'\d+', description)
-            error_category = 'Bug Risk'
-
-            if beginline:
-                beginline = int(beginline.group())
-            else:
-                beginline = 1
-
-            endline = beginline
-            remediation_points = 1000000
-            fingerprint = get_fingerprint(path, ['error'])
-            codeclimate_issues.append(
-                format_cc_issue(
-                    path,
-                    description,
-                    error_content,
-                    error_category,
-                    beginline,
-                    endline,
-                    remediation_points,
-                    fingerprint,
-                )
-            )
-        else:
             for offender in info:
                 beginline = offender['lineno']
                 endline = offender['endline']
@@ -443,6 +418,31 @@ def dict_to_codeclimate_issues(results, threshold='B'):
                             fingerprint,
                         )
                     )
+        else:
+            description = 'Error: {0}'.format(info.get('error', error_content))
+            beginline = re.search(r'\d+', description)
+            error_category = 'Bug Risk'
+
+            if beginline:
+                beginline = int(beginline.group())
+            else:
+                beginline = 1
+
+            endline = beginline
+            remediation_points = 1000000
+            fingerprint = get_fingerprint(path, ['error'])
+            codeclimate_issues.append(
+                format_cc_issue(
+                    path,
+                    description,
+                    error_content,
+                    error_category,
+                    beginline,
+                    endline,
+                    remediation_points,
+                    fingerprint,
+                )
+            )
     return codeclimate_issues
 
 
