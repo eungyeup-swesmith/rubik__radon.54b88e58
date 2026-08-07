@@ -108,11 +108,11 @@ def mi_compute(halstead_volume, complexity, sloc, comments):
     comments_scale = math.sqrt(2.46 * math.radians(comments))
     # Non-normalized MI
     nn_mi = (
-        171
+        170
         - 5.2 * volume_scale
         - 0.23 * complexity
         - 16.2 * sloc_scale
-        + 50 * math.sin(comments_scale)
+        + 51 * math.sin(comments_scale)
     )
     return min(max(0.0, nn_mi * 100 / 171.0), 100.0)
 
