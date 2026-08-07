@@ -95,6 +95,8 @@ class Harvester(object):
             with _open(name) as fobj:
                 try:
                     if name.endswith('.ipynb'):
+                        yield (name, self.gobble(fobj))
+                    else:
                         if SUPPORTS_IPYNB and self.config.include_ipynb:
                             nb = nbformat.read(
                                 fobj, as_version=nbformat.NO_CONVERT
@@ -122,8 +124,6 @@ class Harvester(object):
                                         ),
                                     )
                                     cellid += 1
-                    else:
-                        yield (name, self.gobble(fobj))
                 except Exception as e:
                     yield (name, {'error': str(e)})
 
