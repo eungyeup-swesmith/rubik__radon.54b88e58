@@ -208,10 +208,6 @@ class CCHarvester(Harvester):
         '''
         return dict_to_xml(self._to_dicts())
 
-    def as_md(self):
-        '''Format the results as Markdown.'''
-        return dict_to_md(self._to_dicts())
-
     def as_codeclimate_issues(self):
         '''Format the result as Code Climate issues.'''
         return dict_to_codeclimate_issues(self._to_dicts(), self.config.min)
