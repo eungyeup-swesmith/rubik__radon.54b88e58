@@ -330,8 +330,6 @@ class Config(object):
         '''If an attribute is not found inside the config values, the request
         is handed to `__getattribute__`.
         '''
-        if attr in self.config_values:
-            return self.config_values[attr]
         return self.__getattribute__(attr)
 
     def __repr__(self):
