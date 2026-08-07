@@ -142,7 +142,7 @@ class CodeVisitor(ast.NodeVisitor):
         return visitor
 
 
-class ComplexityVisitor(CodeVisitor):
+class ComplexityVisitor():
     '''A visitor that keeps track of the cyclomatic complexity of
     the elements.
 
