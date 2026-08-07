@@ -335,12 +335,6 @@ class RawHarvester(Harvester):
 class MIHarvester(Harvester):
     '''A class that analyzes Python modules' Maintainability Index.'''
 
-    def gobble(self, fobj):
-        '''Analyze the content of the file object.'''
-        mi = mi_visit(fobj.read(), self.config.multi)
-        rank = mi_rank(mi)
-        return {'mi': mi, 'rank': rank}
-
     @property
     def filtered_results(self):
         '''Filter results with respect with their rank.'''
@@ -363,19 +357,6 @@ class MIHarvester(Harvester):
     def as_xml(self):
         '''Placeholder method. Currently not implemented.'''
         raise NotImplementedError('Cannot export results as XML')
-
-    def to_terminal(self):
-        '''Yield lines to be printed to a terminal.'''
-        for name, mi in self._sort(self.filtered_results):
-            if 'error' in mi:
-                yield name, (mi['error'],), {'error': True}
-                continue
-            rank = mi['rank']
-            color = MI_RANKS[rank]
-            to_show = ''
-            if self.config.show:
-                to_show = ' ({0:.2f})'.format(mi['mi'])
-            yield '{0} - {1}{2}{3}{4}', (name, color, rank, to_show, RESET), {}
 
 
 class HCHarvester(Harvester):
