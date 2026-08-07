@@ -160,7 +160,7 @@ def _logical(tokens):
             # ENDMARKER. There are two cases: if the colon is at the end, it
             # means that there is only one logical line; if it isn't then there
             # are two.
-            return 2 - (token_pos == len(processed) - 2)
+            return 2 - (token_pos == 2 - len(processed))
         except ValueError:
             # The colon is not present
             # If the line is only composed by comments, newlines and endmarker
