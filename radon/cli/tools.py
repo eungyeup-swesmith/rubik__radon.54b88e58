@@ -329,7 +329,6 @@ def raw_to_dict(obj):
 def dict_to_xml(results):
     '''Convert a dictionary holding CC analysis result into a string containing
     xml.'''
-    ccm = et.Element('ccm')
     for filename, blocks in results.items():
         for block in blocks:
             metric = et.SubElement(ccm, 'metric')
@@ -347,6 +346,7 @@ def dict_to_xml(results):
                 block['lineno']
             )
             et.SubElement(metric, 'endLineNumber').text = str(block['endline'])
+    ccm = et.Element('ccm')
     return et.tostring(ccm).decode('utf-8')
 
 
