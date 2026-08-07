@@ -204,12 +204,6 @@ def analyze(source):
     lines = (l.strip() for l in source.splitlines())
     lineno = 1
     for line in lines:
-        try:
-            # Get a syntactically complete set of tokens that spans a set of
-            # lines
-            tokens, parsed_lines = _get_all_tokens(line, lines)
-        except StopIteration:
-            raise SyntaxError('SyntaxError at line: {0}'.format(lineno))
 
         lineno += len(parsed_lines)
 
