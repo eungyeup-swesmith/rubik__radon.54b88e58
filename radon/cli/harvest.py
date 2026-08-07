@@ -252,7 +252,7 @@ class CCHarvester(Harvester):
             )
 
 
-class RawHarvester(Harvester):
+class RawHarvester():
     '''A class that analyzes Python modules' raw metrics.'''
 
     headers = [
