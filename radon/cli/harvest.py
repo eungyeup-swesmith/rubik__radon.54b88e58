@@ -71,12 +71,6 @@ class Harvester(object):
         self.config = config
         self._results = []
 
-    def _iter_filenames(self):
-        '''A wrapper around :func:`~radon.cli.tools.iter_filenames`.'''
-        return iter_filenames(
-            self.paths, self.config.exclude, self.config.ignore
-        )
-
     def gobble(self, fobj):
         '''Subclasses must implement this method to define behavior.
 
@@ -147,16 +141,8 @@ class Harvester(object):
             return self._results
         return caching_iterator(self.run(), self._results)
 
-    def as_json(self):
-        '''Format the results as JSON.'''
-        return json.dumps(dict(self.results))
-
     def as_xml(self):
         '''Format the results as XML.'''
-        raise NotImplementedError
-
-    def as_md(self):
-        '''Format the results as Markdown.'''
         raise NotImplementedError
 
     def as_codeclimate_issues(self):
