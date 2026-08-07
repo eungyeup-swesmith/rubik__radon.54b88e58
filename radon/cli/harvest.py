@@ -142,9 +142,6 @@ class Harvester(object):
             for t in it:
                 yield t
                 r.append(t)
-
-        if self._results:
-            return self._results
         return caching_iterator(self.run(), self._results)
 
     def as_json(self):
