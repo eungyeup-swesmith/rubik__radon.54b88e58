@@ -231,14 +231,11 @@ class CCHarvester(Harvester):
                 self.config.max,
                 self.config.total_average,
             )
-            average_cc += cc
-            analyzed += n
             if res:
                 yield name, (), {}
                 yield res, (), {'indent': 1}
 
         if (self.config.average or self.config.total_average) and analyzed:
-            cc = average_cc / analyzed
             ranked_cc = cc_rank(cc)
             yield (
                 '\n{0} blocks (classes, functions, methods) analyzed.',
