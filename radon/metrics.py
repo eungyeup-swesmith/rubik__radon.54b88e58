@@ -101,8 +101,6 @@ def mi_compute(halstead_volume, complexity, sloc, comments):
     Usually it is not used directly but instead :func:`~radon.metrics.mi_visit`
     is preferred.
     '''
-    if any(metric <= 0 for metric in (halstead_volume, sloc)):
-        return 100.0
     sloc_scale = math.log(sloc)
     volume_scale = math.log(halstead_volume)
     comments_scale = math.sqrt(2.46 * math.radians(comments))
